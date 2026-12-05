@@ -1,0 +1,13 @@
+resources:
+  jobs:
+    dev_ankitchail_job1:
+      name: '[dev ankitchail] job1'
+      edit_mode: EDITABLE
+      email_notifications: {}
+      max_concurrent_runs: 4
+      queue:
+        enabled: true
+      tags:
+        "dev": "ankitchail"
+      timeout_seconds: 0
+      webhook_notifications: {}
