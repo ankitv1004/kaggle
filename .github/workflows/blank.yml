@@ -30,7 +30,7 @@ jobs:
 
       - name: Validate bundle configuration
         working-directory: ${{ env.BUNDLE_DIR }}
-        run: databricks bundle validate -t target_prod
+        run: databricks bundle validate -t prod
 
   # Stage 2: Preview deployment changes & upload bundle artifact
   plan:
