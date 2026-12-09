@@ -11,8 +11,8 @@ permissions:
   contents: read
 
 env:
-  BUNDLE_DIR: /Workspace/Users/ankitchail@gmail.com/kaggle/bundle1
-  DATABRICKS_HOST: https://dbc-59d01be8-a2a0.cloud.databricks.com/
+  BUNDLE_DIR: .
+  DATABRICKS_HOST: https://dbc-59d01be8-a2a0.cloud.databricks.com
   DATABRICKS_CLIENT_ID: da52bca5-79aa-454b-9be3-e39aba1e5051
   DATABRICKS_AUTH_TYPE: github-oidc
 
@@ -62,9 +62,6 @@ jobs:
     runs-on: ubuntu-latest
     environment: production
     steps:
-      - name: Setup Databricks CLI
-        uses: actions/checkout@v4
-
       - name: Setup Databricks CLI
         uses: databricks/setup-cli@main
 
