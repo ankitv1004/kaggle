@@ -1,0 +1,79 @@
+name: Repo-to-Target Asset Bundle CI/CD
+
+on:
+  push:
+    branches:
+      - main
+  workflow_dispatch:
+
+permissions:
+  id-token: write
+  contents: read
+
+env:
+  BUNDLE_DIR: /Workspace/Users/ankitchail@gmail.com/kaggle/bundle1
+  DATABRICKS_HOST: https://dbc-59d01be8-a2a0.cloud.databricks.com/
+  DATABRICKS_CLIENT_ID: da52bca5-79aa-454b-9be3-e39aba1e5051
+  DATABRICKS_AUTH_TYPE: github-oidc
+
+jobs:
+  # Stage 1: Checkout code from repo & validate bundle configuration
+  validate:
+    name: "1. Validate Bundle"
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Setup Databricks CLI
+        uses: databricks/setup-cli@main
+
+      - name: Validate bundle configuration
+        working-directory: ${{ env.BUNDLE_DIR }}
+        run: databricks bundle validate -t target_prod
+
+  # Stage 2: Preview deployment changes & upload bundle artifact
+  plan:
+    name: "2. Plan Target Deployment"
+    needs: validate
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Setup Databricks CLI
+        uses: databricks/setup-cli@main
+
+      - name: Plan deployment against Target Workspace
+        working-directory: ${{ env.BUNDLE_DIR }}
+        run: databricks bundle plan -t target_prod
+
+      - name: Upload bundle artifact
+        uses: actions/upload-artifact@v4
+        with:
+          name: databricks-bundle-artifact
+          path: ${{ env.BUNDLE_DIR }}
+          retention-days: 5
+
+  # Stage 3: Deploy bundle to Target Databricks Workspace
+  deploy:
+    name: "3. Deploy to Target Workspace"
+    needs: plan
+    runs-on: ubuntu-latest
+    environment: production
+    steps:
+      - name: Setup Databricks CLI
+        uses: actions/checkout@v4
+
+      - name: Setup Databricks CLI
+        uses: databricks/setup-cli@main
+
+      - name: Download bundle artifact
+        uses: actions/download-artifact@v4
+        with:
+          name: databricks-bundle-artifact
+          path: ${{ env.BUNDLE_DIR }}
+
+      - name: Deploy bundle to Target Workspace
+        working-directory: ${{ env.BUNDLE_DIR }}
+        run: databricks bundle deploy -t target_prod
