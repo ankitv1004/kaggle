@@ -18,10 +18,11 @@ targets:
   prod:
     mode: production
     workspace:
-      host: https://dbc-59d01be8-a2a0.cloud.databricks.com
+      host: https://dbc-a382f545-a53a.cloud.databricks.com/
       # We always use /Users/ankitchail@gmail.com for all resources to make sure we only have a single copy.
-      root_path: /Users/ankitchail@gmail.com/.bundle/${bundle.name}/${bundle.target}
+      root_path: /Workspace/Users/ankitchail2@gmail.com/kaggle/bundle1
+      #/Users/ankitchail@gmail.com/.bundle/${bundle.name}/${bundle.target}
     run_as:
       # This runs as ankitchail@gmail.com in production. We could also use a service principal here,
       # see https://docs.databricks.com/dev-tools/bundles/permissions.html.
-      user_name: ankitchail@gmail.com
+      user_name: ankitchail2@gmail.com
