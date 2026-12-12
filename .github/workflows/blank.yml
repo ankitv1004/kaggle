@@ -22,6 +22,11 @@ jobs:
     steps:
       - uses: actions/checkout@v4
       - uses: databricks/setup-cli@main
+      - name: Check prod auth inputs
+        run: |
+            echo "DATABRICKS_HOST: ${{ vars.DATABRICKS_HOST }}"
+            echo "CLIENT_ID set: ${{ secrets.DATABRICKS_CLIENT_ID != '' }}"
+            echo "CLIENT_SECRET set: ${{ secrets.DATABRICKS_SECRET != '' }}"
       - run: databricks bundle deploy --target dev
         working-directory: ${{ env.BUNDLE_DIR }}
         
