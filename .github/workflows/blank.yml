@@ -16,7 +16,7 @@ jobs:
     environment: dev # Loads dev secrets/vars
     env:
       BUNDLE_DIR: bundle1/
-      DATABRICKS_HOST: ${{ secrets.DATABRICKS_HOST }}
+      DATABRICKS_HOST: ${{ vars.DATABRICKS_HOST }}
       DATABRICKS_CLIENT_ID: ${{ secrets.DATABRICKS_CLIENT_ID }}
       DATABRICKS_CLIENT_SECRET: ${{ secrets.DATABRICKS_SECRET }}
     steps:
@@ -32,7 +32,7 @@ jobs:
     env:
       BUNDLE_DIR: bundle1/
       #DATABRICKS_AUTH_TYPE: pat
-      DATABRICKS_HOST: ${{ secrets.DATABRICKS_HOST }}
+      DATABRICKS_HOST: ${{ vars.DATABRICKS_HOST }}
       DATABRICKS_CLIENT_ID: ${{ secrets.DATABRICKS_CLIENT_ID }}
       DATABRICKS_CLIENT_SECRET: ${{ secrets.DATABRICKS_SECRET }}
     steps:
