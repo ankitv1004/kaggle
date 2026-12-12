@@ -1,0 +1,32 @@
+{
+  "version": 1,
+  "config": {
+    "bundle": {
+      "name": "bundle1",
+      "target": "prod",
+      "mode": "production",
+      "git": {
+        "bundle_root_path": "."
+      }
+    },
+    "workspace": {
+      "file_path": "/Workspace/Users/ankitchail@gmail.com/kaggle/bundle1/files"
+    },
+    "resources": {
+      "jobs": {
+        "dev_ankitchail_job1": {
+          "id": "991316116411515",
+          "relative_path": "resources/dev_ankitchail_job1.job.yml"
+        },
+        "runnotebook4": {
+          "id": "363703853122512",
+          "relative_path": "resources/runnotebook4.job.yml"
+        }
+      }
+    },
+    "presets": {
+      "source_linked_deployment": false
+    }
+  },
+  "extra": {}
+}

@@ -1,0 +1,60 @@
+{
+ "state_version": 3,
+ "cli_version": "1.31.0",
+ "lineage": "6212511e-acb5-4589-bd1e-0a9835609413",
+ "serial": 1,
+ "state": {
+  "resources.jobs.dev_ankitchail_job1": {
+   "__id__": "991316116411515",
+   "state": {
+    "deployment": {
+     "kind": "BUNDLE",
+     "metadata_file_path": "/Workspace/Users/ankitchail@gmail.com/kaggle/bundle1/state/metadata.json"
+    },
+    "edit_mode": "UI_LOCKED",
+    "email_notifications": {},
+    "format": "MULTI_TASK",
+    "max_concurrent_runs": 4,
+    "name": "[dev ankitchail] job1",
+    "queue": {
+     "enabled": true
+    },
+    "run_as": {
+     "user_name": "ankitchail@gmail.com"
+    },
+    "tags": {
+     "dev": "ankitchail"
+    },
+    "timeout_seconds": 0,
+    "webhook_notifications": {}
+   }
+  },
+  "resources.jobs.runnotebook4": {
+   "__id__": "363703853122512",
+   "state": {
+    "deployment": {
+     "kind": "BUNDLE",
+     "metadata_file_path": "/Workspace/Users/ankitchail@gmail.com/kaggle/bundle1/state/metadata.json"
+    },
+    "edit_mode": "UI_LOCKED",
+    "format": "MULTI_TASK",
+    "max_concurrent_runs": 1,
+    "name": "runnotebook4",
+    "queue": {
+     "enabled": true
+    },
+    "run_as": {
+     "user_name": "ankitchail@gmail.com"
+    },
+    "tasks": [
+     {
+      "notebook_task": {
+       "notebook_path": "/Workspace/Users/ankitchail@gmail.com/kaggle/bundle1/notebook4.ipynb"
+      },
+      "task_key": "notebook4-task"
+     }
+    ]
+   }
+  }
+ }
+}

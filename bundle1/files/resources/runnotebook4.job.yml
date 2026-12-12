@@ -1,0 +1,10 @@
+resources:
+  jobs:
+    runnotebook4:
+      name: runnotebook4
+      queue:
+        enabled: true
+      tasks:
+        - task_key: notebook4-task
+          notebook_task:
+            notebook_path: /Workspace/Users/ankitchail@gmail.com/kaggle/bundle1/notebook4.ipynb
