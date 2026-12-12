@@ -15,6 +15,7 @@ jobs:
     runs-on: ubuntu-latest
     environment: dev # Loads dev secrets/vars
     env:
+      BUNDLE_DIR: bundle1/
       DATABRICKS_AUTH_TYPE: pat
       DATABRICKS_HOST: ${{ secrets.DATABRICKS_HOST }}
       DATABRICKS_TOKEN: ${{ secrets.DATABRICKS_TOKEN }}
@@ -29,6 +30,7 @@ jobs:
     runs-on: ubuntu-latest
     environment: production # Swaps to prod secrets/vars
     env:
+      BUNDLE_DIR: bundle1/
       DATABRICKS_AUTH_TYPE: pat
       DATABRICKS_HOST: ${{ secrets.DATABRICKS_HOST }}
       DATABRICKS_TOKEN: ${{ secrets.DATABRICKS_TOKEN }}
