@@ -17,6 +17,7 @@ jobs:
     env:
       BUNDLE_DIR: bundle1/
       DATABRICKS_AUTH_TYPE: pat
+      DATABRICKS_CLIENT_ID: ${{ secrets.DATABRICKS_CLIENT_ID }}
       DATABRICKS_HOST: ${{ secrets.DATABRICKS_HOST }}
       DATABRICKS_TOKEN: ${{ secrets.DATABRICKS_TOKEN }}
     steps:
@@ -32,6 +33,7 @@ jobs:
     env:
       BUNDLE_DIR: bundle1/
       DATABRICKS_AUTH_TYPE: pat
+      DATABRICKS_CLIENT_ID: ${{ secrets.DATABRICKS_CLIENT_ID }}
       DATABRICKS_HOST: ${{ secrets.DATABRICKS_HOST }}
       DATABRICKS_TOKEN: ${{ secrets.DATABRICKS_TOKEN }}
     steps:
