@@ -12,9 +12,11 @@ permissions:
 
 env:
   BUNDLE_DIR: bundle1/.
+  DATABRICKS_AUTH_TYPE: pat
   DATABRICKS_HOST: https://dbc-59d01be8-a2a0.cloud.databricks.com
-  DATABRICKS_CLIENT_ID: da52bca5-79aa-454b-9be3-e39aba1e5051
-  DATABRICKS_AUTH_TYPE: github-oidc
+  #DATABRICKS_CLIENT_ID: da52bca5-79aa-454b-9be3-e39aba1e5051
+  #DATABRICKS_AUTH_TYPE: github-oidc
+  DATABRICKS_TOKEN: ${{ secrets.DATABRICKS_TOKEN }}
 
 jobs:
   # Stage 1: Checkout code from repo & validate bundle configuration
