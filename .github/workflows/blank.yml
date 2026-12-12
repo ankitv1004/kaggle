@@ -18,7 +18,7 @@ jobs:
       BUNDLE_DIR: bundle1/
       DATABRICKS_AUTH_TYPE: pat
       DATABRICKS_HOST: ${{ vars.DATABRICKS_HOST }}
-      DATABRICKS_CLIENT_ID: ${{ secrets.DATABRICKS_CLIENT_ID }}
+      #DATABRICKS_CLIENT_ID: ${{ secrets.DATABRICKS_CLIENT_ID }}
       DATABRICKS_TOKEN: ${{ secrets.DATABRICKS_SECRET }}
     steps:
       - uses: actions/checkout@v4
@@ -39,7 +39,7 @@ jobs:
       BUNDLE_DIR: bundle1/
       DATABRICKS_AUTH_TYPE: pat
       DATABRICKS_HOST: ${{ vars.DATABRICKS_HOST }}
-      DATABRICKS_CLIENT_ID: ${{ secrets.DATABRICKS_CLIENT_ID }}
+      #DATABRICKS_CLIENT_ID: ${{ secrets.DATABRICKS_CLIENT_ID }}
       DATABRICKS_TOKEN: ${{ secrets.DATABRICKS_TOKEN }}
     steps:
       - uses: actions/checkout@v4
